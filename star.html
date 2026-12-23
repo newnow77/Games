@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>星燈塔養成日記</title>
+<meta name="claude:search" content="原創可愛風的養成遊戲。玩家是燈塔守護人，用 12 個月陪伴從星空掉下來的小星靈長大，每月安排學魔法、練劍、彈琴、照顧動物、打工或休息，四季有事件，男女行程、事件和結局都不同，共十六種結局。開始前可選女生或男生主角。夕陽粉色的日系插畫風格，有可開關的柔和配樂，手機可玩。Raising sim, life simulation game.">
+<meta property="og:title" content="星燈塔養成日記">
+<meta property="og:description" content="有人從星空掉進你家的棉被堆，你有一年的時間陪他長大。共 16 種結局。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7b9cb;--ink:#3a2446;--card:#fffaf2;--sea:#3b4f8c;--deep:#2c3a70;--line:#c98f2e;--pickc:#ffd873;--pickt:#3a2446}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Huninn,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:14px 16px 90px}
+h1{font-size:42px;line-height:1.1;margin:18px 0 8px}h2{font-size:22px;line-height:1.4;margin:0 0 8px}p{margin:0 0 12px}
+button,input{font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:18px;min-height:48px;width:100%;background:var(--card);padding:10px 14px}
+button{cursor:pointer;box-shadow:0 4px 0 #b06a86;margin:0 0 12px}button:active{transform:translateY(4px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sea);outline-offset:2px}
+.go{background:var(--sea);color:#fff;font-size:20px}label{display:block;margin-bottom:14px}
+.scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:2px solid var(--line);border-radius:18px;background:var(--deep)}
+.scene>img,.scene>svg,.pick img,.pick svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene>img{transition:filter .6s}.tag{position:absolute;left:10px;top:10px;background:var(--deep);color:#fff;border-radius:10px;padding:3px 12px;font-size:15px}.tag.r{left:auto;right:10px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.pick button{position:relative;aspect-ratio:3/4;overflow:hidden;padding:0;margin:0;background:var(--deep)}
+.pick button[aria-pressed=true]{outline:5px solid var(--pickc);outline-offset:0}
+.pick span{position:absolute;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:8px;text-align:center}
+.pick [aria-pressed=true] span{background:var(--pickc);color:var(--pickt)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 6px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin-bottom:14px;font-size:15px}
+.stats i{display:block;height:12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden}.stats u{display:block;height:100%;background:var(--sea);transition:width .5s}.stats .f u{background:#d6336c}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.acts button{text-align:left;line-height:1.4}.acts button{overflow:hidden;padding:0 10px 8px;border-radius:14px}.acts img{display:block;width:calc(100% + 20px);max-width:none;margin:0 -10px 6px;aspect-ratio:16/9;object-fit:cover}.acts small{display:block;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.d span{display:inline-block;margin-right:14px}.got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:15px;padding:0;margin:0;list-style:none}
+.scene>img.face{object-fit:contain}.scene>*:first-child{filter:var(--f);object-position:50% 12%}
+#music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:14px;width:52px;height:52px;min-height:0;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff}
+.got{gap:6px}.got li{display:grid;grid-template-columns:48px minmax(0,1fr);align-content:center;gap:0 8px;padding:5px;border-radius:12px;border:1px dashed var(--line);line-height:1.3}.got li.y{border-style:solid;background:#ffe3ec}
+.got img{width:48px;height:48px;border-radius:8px;object-fit:cover;grid-row:span 2}.got .n img{filter:grayscale(1) brightness(.55) blur(1.5px)}.got b{font-size:14px;align-self:end}.got small{font-size:13px}
+#vol{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:76px;width:min(270px,calc(100vw - 28px));margin:0;box-shadow:0 6px 24px #0004;z-index:2}#vol[hidden]{display:none}#vol label{display:block;margin:0 0 10px;font-size:15px}#vol input{display:block;width:100%;height:32px;min-height:0;padding:0;margin:0;border:0;background:none;accent-color:var(--deep);box-shadow:none}#vol button{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app" aria-live="polite"></main><button id="music" type="button"></button><div id="vol" class="card" hidden><label for="vm">音樂音量<input id="vm" type="range" min="0" max="100" step="5"></label><label for="vs">按鈕音效<input id="vs" type="range" min="0" max="100" step="5"></label><button id="mute" type="button"></button></div>
+<script>{
+/*LOGIC*/
+const S=['智慧','勇氣','才藝','溫柔','疲勞','金幣'];
+// 每月行程：[名稱, [智慧,勇氣,才藝,溫柔,疲勞,金幣], 當月小故事 12 段，同一年不會重複]
+const A=[
+['讀魔法書',[3,0,0,0,2,-20],[
+ "「我學會讓湯匙飄起來了！雖然湯也一起飄了。」",
+ "「這本書好厚……不過枕起來剛剛好。」",
+ "她想把石頭變成青蛙，結果石頭學會了呱呱叫，但還是石頭。",
+ "她念錯一個字，燈塔唱了一整晚的生日快樂歌。全村都來祝賀燈塔。",
+ "「隱形術成功了！」你看著她露在外面的兩隻腳，決定先不說。",
+ "她用魔法幫你摺衣服，每一件都摺成了紙鶴的形狀。",
+ "「老師說魔法要用心。那我可以用心，然後不背咒語嗎？」",
+ "她召喚出一陣小雨，剛好只下在你頭上。她撐著傘跑來道歉。",
+ "她把月光裝進玻璃瓶送你：「停電的時候可以用，保存期限三天。」",
+ "會說話的掃把罷工了，理由是「只叫我飛，從來不叫我掃地」。",
+ "她把星座重新排成了一隻貓。天文學家寫信來，問可不可以保留。",
+ "她闔上最後一頁，書自己又長出了一章：「給終於讀到這裡的你。」"]],
+['練習劍術',[0,3,0,0,3,-20],[
+ "「看我的星星斬！」晾衣繩應聲而斷。",
+ "「稻草人今天認輸了，我聽見的！」",
+ "她練習拔劍一百次，第一百零一次才發現拿的是法國麵包。",
+ "她跟海浪對打了一下午。海浪退了，她說是自己贏的，其實是退潮。",
+ "「真正的劍士不怕痛！」五分鐘後，她伸出手指要你貼 OK 繃。",
+ "劍術老師說她進步很多，因為這次老師的帽子只被削掉一半。",
+ "她幫木劍取名叫「晚餐」，這樣就可以大喊：「出來吧，晚餐！」",
+ "她在雨中練完一整套劍法，帥氣收劍，然後打了一個很大的噴嚏。",
+ "村裡的小孩拿著樹枝排成一排，喊她「師父」。她挺胸挺了一整天。",
+ "她第一次劈開了落葉。她把兩半都撿起來，夾進日記裡。",
+ "巡邏時她抓到偷魚賊，是一隻橘貓。她判牠「下次要分我一口」。",
+ "「我發現最難的不是揮劍，是知道什麼時候不用揮。」你突然覺得她長大了。"]],
+['練習豎琴',[0,0,3,0,2,-20],[
+ "她彈了一首歌，海鷗全都飛來排排坐。",
+ "「這首歌是寫給燈塔的，它每天站著很辛苦。」",
+ "她彈錯了一個音，隔壁阿嬤說這樣比較好聽，從此就改不回來了。",
+ "她辦了第一場演奏會，觀眾有你、兩隻螃蟹，和一個走錯路的郵差。",
+ "琴弦斷了一根。她用剩下的弦寫了一首〈少一點點也沒關係〉。",
+ "她想寫一首悲傷的歌，寫到一半肚子餓，變成了〈咖哩飯進行曲〉。",
+ "漁夫說聽了她的搖籃曲，整船的人都睡著了，船自己漂了回來。",
+ "「風有自己的拍子，我只是跟著它。」說完，樂譜就被風吹走了。",
+ "她半夜爬起來記旋律，隔天一看，紙上寫的是：「登登登，很好聽。」",
+ "村裡的婚禮請她演奏。新娘哭了，新郎哭了，她哭得比誰都大聲。",
+ "她教會了八哥一段副歌。現在每天早上五點，全村都會這首歌。",
+ "她彈完後整個海灣都沒有聲音。過了好久，遠方有艘船輕輕鳴了一聲笛。"]],
+['照顧小動物',[0,0,0,3,1,0],[
+ "迷路的小貓在她帽子裡睡著了，她一整天不敢動。",
+ "「刺蝟說牠也想被抱抱，我們想了很久該怎麼抱。」",
+ "她幫受傷的海鷗包紮，包得太仔細，海鷗看起來像一顆飯糰。",
+ "小羊吃掉了她的作業。這次是真的，她還帶了羊來作證。",
+ "她替每隻螞蟻取了名字，取到第 412 隻，發現前面的都搬家了。",
+ "「烏龜今天跑得好快！」你去看，牠前進了大約一塊磁磚。",
+ "她幫小狗洗澡。最後小狗很乾，她很濕，浴室像發生過船難。",
+ "松鼠把橡果藏在她的口袋裡。她說這代表牠有把她當成自己人。",
+ "下大雪的晚上，她把棉被分給門外的狐狸，自己擠過來跟你搶暖爐。",
+ "兔子生寶寶了，她在旁邊喊加油，喊到自己先沒力氣。",
+ "小鹿的腿好了，頭也不回地跑進森林。她揮手揮了很久，說：「這樣才對。」",
+ "春天來的時候，窗台上多了一排禮物：松果、羽毛，和一條還在跳的魚。"]],
+['麵包店打工',[0,0,0,0,2,45],[
+ "「老闆說賣相不好的可以帶回家，所以我……稍微捏了一下。」",
+ "她把麵包都烤成星星形狀，中午就賣完了。",
+ "她把鹽當成糖，結果「海風口味」大受漁夫歡迎，成了招牌。",
+ "客人問有沒有剛出爐的，她說：「我也是剛起床的！」生意特別好。",
+ "她負責顧發酵，顧到睡著，醒來時麵團已經跟她一樣高了。",
+ "「這個可頌有 27 層！」她數完的時候，可頌也涼了。",
+ "她給熊客人打了八折，理由是牠很有禮貌，而且爪子很大。",
+ "她發明了「道歉麵包」，買一個送給吵架的人。村裡安靜了好幾天。",
+ "蛋糕上的字她寫成「生日快樂樂」，壽星說多一個樂很划算。",
+ "她每天留一個麵包給碼頭的老爺爺。今天，老爺爺帶了一整籃蘋果來。",
+ "老闆讓她獨自看店。她把招牌擦了三次，跟每個麵包都說了早安。",
+ "她領到薪水，跑去買了一雙手套給你：「你的手點燈的時候都紅紅的。」"]],
+['一起放假',[0,0,0,0,-7,-10],[
+ "你們在沙灘上睡了一下午，醒來時身上蓋滿了貝殼。",
+ "「什麼都不做的日子，也要寫進日記喔。」",
+ "你們去野餐，忘了帶食物，但是帶了三條野餐墊，坐得非常舒服。",
+ "她堆了一座沙堡，還幫裡面的寄居蟹辦了入住手續。",
+ "你們玩捉迷藏，她躲得太好，躲到自己睡著，晚餐時間才被找到。",
+ "她釣到一隻舊靴子，很認真地跟靴子說對不起，再放回海裡。",
+ "你們躺在屋頂數星星。她指著其中一顆說：「那是我以前的房間。」",
+ "她吃了三球冰淇淋，說第三球是幫未來的自己吃的。",
+ "下雨不能出門，你們用棉被蓋了一座城堡，通關密語是「再五分鐘」。",
+ "你們騎腳踏車去看海，騎到一半才想起來，家門口就是海。",
+ "她把你畫進日記裡。你的頭是方的，但笑容畫得很像。",
+ "傍晚的風很舒服。她靠著欄杆說：「這裡，好像就是我的家了。」"]]
+];
+// 每季事件（第 3、6、9、12 個月之後）
+const V=[
+{q:'春天的花祭',s:'村裡缺一位花祭的主角，大家都看向她。她躲在你背後，拉著你的袖子。',o:[['鼓勵她上台表演',[0,1,3,0,1,0],'她緊張到同手同腳，結果全村都跟著同手同腳跳了起來。'],['陪她在後台幫忙編花圈',[0,0,1,3,0,0],'最後一個花圈，她偷偷戴在你頭上。'],['一起研究花的魔法',[3,0,0,1,1,0],'整條街的花同時打了噴嚏。算是成功吧。']]},
+{q:'夏夜的暴風雨',s:'燈塔的燈熄了，海上還有一艘小船。她抬頭看著你：「我可以幫忙。」',o:[['一起爬上塔頂點燈',[0,4,0,0,2,0],'風很大，她的手很小，但握得很緊。燈亮了。'],['請她用星光魔法',[4,0,0,0,2,0],'她把一顆星星借給燈塔用了一個晚上，早上有乖乖還回去。'],['準備熱湯等船員回來',[0,0,0,3,0,30],'船員喝了三碗，留下金幣，還有一顆會唱歌的海螺。']]},
+{q:'秋天的旅行商人',s:'商人打開箱子：「只能選一樣，小姑娘。」她的眼睛亮得像燈塔。',o:[['會自己翻頁的舊書',[3,0,0,0,0,0],'翻得比她讀得還快，他們天天吵架。'],['一組銀色琴弦',[0,0,3,0,0,0],'彈出來的聲音是桂花味的。'],['把機會讓給旁邊哭的小孩',[0,1,0,4,0,0],'小孩笑了，她也笑了。商人悄悄塞了一顆糖到她口袋裡。']]},
+{q:'冬天的流星雨',s:'一年快到了。星空打開一道門，她可以許一個願望。',o:[['「想保護大家」',[0,4,0,0,0,0],'一顆流星落進她手裡，變成一枚小小的徽章。'],['「想知道更多更多」',[4,0,0,0,0,0],'整片星空像書一樣翻了一頁。'],['「想讓大家都笑」',[0,0,3,2,0,0],'每一顆流星都變成了音符，叮叮咚咚落在海上。']]}
+];
+const E=[ // [結局, 圖鑑小字(10 字內), 故事]
+["大魔法師", "一彈指，滿天星星", "她蓋了一座會走路的圖書館，每個月走回來看你一次。門口寫著：「弄飄湯的人，也可以成為魔法師。」"],
+["星光劍道師", "一劍斬斷晾衣繩", "她開了一間面海的道場，學生從五歲到八十歲。第一堂課不教揮劍，教大家把晾衣繩修好。"],
+["海風音樂家", "海鷗都是忠實粉絲", "她帶著豎琴去旅行，每座港口都有人會哼她的歌。只有最初那首，她說是燈塔的，不外傳。"],
+["森林動物醫生", "連刺蝟都肯給她抱", "受傷的動物都知道要往哪裡走。她終於研究出抱刺蝟的方法：先等牠願意。"],
+["星空女王", "十項全能，週末放假", "會讀書、會勇敢、會唱歌，也會心疼別人。星空請她回去當女王，她答應了，條件是每個週末要放假回燈塔。"],
+["星星銀行家", "金幣堆得比燈塔高", "她開了全世界第一間星星銀行，可以存錢，也可以存願望。利息是每天一個熱麵包，賣相不好的那種。"],
+["午睡大師", "全村最會睡的人", "她累倒了好幾次，於是你們決定慢慢來。她成為全村最會睡午覺的人，還開了課，場場額滿，全場睡著。"],
+["燈塔守護人", "哪裡都不去，陪著你", "她沒有成為多厲害的人。她每天點燈、煮湯、跟海鷗吵架。有人問她後不後悔，她笑著把燈擦得更亮了一點。"]
+];
+const SICK={f:["她累倒了，在床上躺了一個月。你煮了粥，她小聲說：「下次我會說我累了。」", "她又累倒了。你數落她兩句，她把棉被拉高，只露出眼睛：「那……可以吃布丁嗎？」", "她發燒說夢話，夢裡還在跟掃把吵架。你換了一整夜的毛巾。", "全村都來探病，床邊堆了八碗粥。她吃到第五碗，臉色好多了。", "她躺在床上聽雨。「原來停下來的時候，世界也沒有不見。」"],
+ m:["他累倒了，在床上躺了一個月。你煮了粥，他小聲說：「不好意思，請假手續要找誰辦？」", "他又累倒了，還想在床上回信。小貓一屁股坐在信紙上，事情就這樣解決了。", "他發燒到 38 度，喃喃自語：「會議……改期……」兔子拍了拍他的額頭。", "你把他的鞋子藏起來，他只好乖乖躺著，三天後說：「躺著，其實滿厲害的。」", "他睡了又醒，醒了又睡。窗外的燈塔一圈一圈轉，好像在說：不急，不急。"]};
+const NEW=()=>[3,3,3,3,0,60];
+// ===== 男生版 =====
+const AM=[
+['熬夜讀魔法書',[4,0,0,0,3,-25],[
+ "「這本魔法書沒有目錄，寫的人一定沒被主管罵過。」",
+ "他讀到半夜，還順手幫書做了重點整理和頁碼。",
+ "他把咒語做成流程圖。原本要念三分鐘，現在只要勾選三個格子。",
+ "他學會了分身術，兩個他坐下來，第一件事是開會。",
+ "「召喚失敗，請稍後再試。」他盯著魔法陣，覺得這句話好熟悉。",
+ "他施了自動回覆咒，現在連海鷗叫他，都會聽到「您好，我目前不在」。",
+ "水晶球預言他明天會很忙。他默默拿一塊布，把水晶球蓋起來。",
+ "他把時間暫停了一小時，什麼都沒做，只是喝完了一杯還熱著的咖啡。",
+ "魔法師公會請他填滿意度調查，他給五顆星，還真的從天上摘了五顆。",
+ "他對掃把說「辛苦了」。掃把愣了一下，從此飛得特別穩。",
+ "他把一整年的煩惱變成蝴蝶，數了數，其實沒有想像中那麼多。",
+ "最後一道咒語只有兩個字：「下班。」他念出來，整片星空溫柔地暗了下來。"]],
+['劍術特訓',[0,4,0,0,3,-25],[
+ "「把稻草人想成鬧鐘，就很有力氣。」",
+ "他一劍劈開了木樁，然後小心地把它黏回去，因為要報帳。",
+ "他擺出帥氣的起手式，結果腰先發出了聲音。",
+ "教練要他放空。他說：「這個我練過，以前開會的時候。」",
+ "他的領帶被劍風削短了一截。他照了照鏡子，覺得更年輕了。",
+ "練到一半他突然敬禮，因為稻草人的角度很像以前的總經理。",
+ "他跟自己的影子對打，打成平手，雙方約好明年再戰。",
+ "他幫木劍貼上標籤：「財產編號 001，保管人：我。」",
+ "鎮上的阿伯們找他組隊晨練。平均年齡 71 歲，他是體力最差的。",
+ "他終於接住了教練的一劍。教練點點頭，請他喝了一瓶牛奶。",
+ "他在懸崖邊練了一整夜，天亮時收起劍，對著太陽說：「早，我先睡了。」",
+ "以前他每天都在防守。今天他第一次往前踏了一步，劍光很亮。"]],
+['海邊彈吉他',[0,0,3,1,2,-15],[
+ "他彈了一首〈今天不加班〉，三隻海豚跳出水面。",
+ "「我只會四個和弦。不過人生好像也夠用了。」",
+ "他寫了一首情歌，仔細一聽，是寫給週末的。",
+ "街頭演出的第一天，有人往琴盒裡投了一張名片，問他要不要上班。",
+ "他把吉他調成最舒服的音。海鷗說那叫走音，他說那叫風格。",
+ "他唱到一半忘詞，全場幫他接。原來大家都會背〈我好想睡〉。",
+ "小朋友點歌要聽恐龍的，他現場編了一首，恐龍最後準時回家。",
+ "他的手指長繭了。「以前是滑鼠繭，現在這個比較帥。」",
+ "郵差每天故意繞路經過，說是送信，但手上根本沒有信。",
+ "他和樓下的青蛙合奏了一晚。青蛙的節奏感，老實說比他好。",
+ "下雨天酒館停電，他點了一根蠟燭，唱到雨停，沒有人想走。",
+ "他彈起剛來時的那首歌，發現自己已經不會在副歌的地方嘆氣了。"]],
+['陪小動物午睡',[0,0,0,2,-1,0],[
+ "小貓趴在他的領帶上睡著了，他決定今天不需要領帶。",
+ "兔子聽完他的職場故事，把紅蘿蔔分給他一半。",
+ "他替貓咪們排了班表，結果沒有一隻來上班，他非常羨慕。",
+ "狗狗把球放在他腳邊 58 次。他說這是他看過最有毅力的同事。",
+ "他躺在草地上被六隻小雞包圍，不敢翻身，也不想翻身。",
+ "倉鼠在滾輪上跑個不停。他蹲下來輕聲說：「你可以停下來的。」",
+ "他幫山羊剪毛，剪完山羊照了照水面，一整天不跟他說話。",
+ "鸚鵡學會了他的口頭禪，現在整天喊：「沒問題，我來處理。」",
+ "他想抱起那隻胖貓，貓沒有動，是他自己跟著趴了下去。",
+ "小豬感冒了，他守了一夜。天亮時小豬好了，換他打噴嚏。",
+ "老狗每天陪他走到海邊，今天走得很慢，他也走得很慢。",
+ "所有動物都擠在他身邊睡著了。他小聲說：「這是我開過最好的會。」"]],
+['當麵包師傅',[0,0,0,1,3,55],[
+ "「麵團要休息，人也是。」他說完，自己愣了一下。",
+ "客人說麵包很好吃，他鞠躬 90 度，差點撞到烤盤。",
+ "他幫每個麵包寫了自我介紹。菠蘿麵包寫的是：「外表堅強，內心柔軟。」",
+ "他用力揉麵團，嘴裡念著「再改一版」，那天的吐司特別有彈性。",
+ "他烤焦了一整盤，掛上「成熟大人風味」的牌子，竟然被搶購一空。",
+ "他提早三小時到，老闆說不用。他說習慣了，老闆說：「那就習慣別的。」",
+ "排隊的客人太多，他本能地發了號碼牌，還問大家要辦什麼業務。",
+ "他烤出了完美的法國麵包，敲起來會響。他敲了一整個下午。",
+ "有個上班族站在店門口發呆，他遞出一個熱麵包：「先吃，別的等一下。」",
+ "奶油擠歪了，他沒有重做。他看著它笑：「歪歪的，也很好吃。」",
+ "老闆把祖傳食譜交給他，第一行寫著：「心情不好的時候，不要揉麵。」",
+ "他把第一個出爐的麵包放在你桌上，沒有說話，耳朵有一點紅。"]],
+['海邊耍廢',[0,0,0,0,-6,-5],[
+ "他看著夕陽說：「原來下班時間，天還是亮的。」",
+ "他練習了一整天什麼都不做。中間只焦慮了四次，有進步。",
+ "他在沙灘上寫了一份待辦事項，海浪一來，全部完成。",
+ "他手機沒電了，沒有去充。那天他看見了一整群飛魚。",
+ "他睡了 14 個小時，醒來問：「現在是哪一年？」",
+ "他買了一件花襯衫，站在鏡子前十分鐘，最後還是繫上了領帶。",
+ "他學衝浪，在浪板上站了兩秒，回來跟你講了兩個小時。",
+ "他和寄居蟹並排曬太陽，寄居蟹換了一個新家，他幫忙搬家。",
+ "他把鬧鐘埋進沙子裡，立了一塊小牌子：「感謝您多年的服務。」",
+ "你們去爬山，他一路說風景真好，其實是喘到需要停下來。",
+ "他寄了一張明信片給以前的同事，上面只寫：「海是真的，快來。」",
+ "他坐在燈塔下吹風，突然說：「我今天，一次都沒有想到明天。」"]]
+];
+const VM=[
+{q:'天上打電話來了',s:'是他的前主管：「在嗎？有個小東西，不急。」他握著話筒，手開始發抖。',o:[['「我離職了，謝謝您」',[0,4,0,0,0,0],'掛掉電話後，他在沙灘上跑了三圈，還跌倒一次，笑得像個小孩。'],['用魔法把電話變成鴿子',[4,0,0,0,1,0],'鴿子飛走前說了一聲：「收到。」'],['你接：「他在哄貓睡覺，不方便」',[0,0,0,3,-1,0],'他小聲說謝謝。那天晚上，他幫你把燈塔的燈擦得好亮。']]},
+{q:'夏天的划船大賽',s:'村裡的隊伍少一個人，所有人都看著他捲起來的袖子。',o:[['跳上船，全力划',[0,4,0,0,2,0],'得了第二名。第一名是一群每天划船的阿嬤。'],['在岸上彈吉他加油',[0,0,4,0,1,0],'每一隊都跟著他的節奏划，結果全部同時抵達終點。'],['計算風向和海流',[4,0,0,0,1,0],'他做了 32 頁分析，結論是：「往前划。」大家覺得很有道理。']]},
+{q:'麵包店老闆閃到腰了',s:'明天有三百個訂單。老闆躺在地上說：「不急，你們慢慢來。」',o:[['捲起袖子，通宵揉麵團',[0,3,0,0,3,60],'天亮時，三百個麵包整整齊齊。他在麵粉堆裡睡著了。'],['把全村排成一條生產線',[3,0,1,0,1,30],'漁夫揉麵、阿嬤包餡、海鷗送貨，中午前就收工了。'],['先背老闆去看醫生',[0,1,0,4,0,0],'客人聽說了，都說晚一天沒關係。原來真的可以晚一天。']]},
+{q:'冬天的流星雨',s:'星空打開一道門，使者拿著合約：「幫你升職，加薪，回來吧。」',o:[['「我想留下來守護這裡」',[0,4,0,0,0,0],'使者看了看海，又看了看他，把合約折成一艘紙船。'],['「先回答我，為什麼星星要加班？」',[4,0,0,0,0,0],'使者想了很久，坐了下來：「……我也想知道。」'],['「等我把這首歌彈完」',[0,0,3,2,0,0],'歌很長。使者聽到最後，默默脫下了西裝外套。']]}
+];
+const EMALE=[ // [結局, 圖鑑小字(10 字內), 故事]
+["準點大魔法師", "六點一到自動收工", "他發明了「到點自動收工」的咒語，轟動整個魔法界。書桌上放著一塊牌子：六點以後，請找月亮。"],
+["海岸劍道師", "紅領帶就是披風", "他的道場只有一條規定：累了就要說。有人問他為什麼還繫著紅領帶，他說：「提醒自己，現在是為了喜歡的事在拚命。」"],
+["燈塔歌手", "四個和弦走天下", "每到傍晚，整個海灣都會安靜下來聽他唱歌。還是只有四個和弦，但是沒有人想回家。"],
+["動物園園長", "每天摸三百下肚子", "他的動物園沒有籠子，動物愛來就來。以前他每天回覆三百則訊息，現在每天摸三百下肚子。"],
+["星空國王", "廢除全宇宙的加班", "他回到天上當了國王，頒布第一道命令：流星不用再趕路。從此流星雨都改成慢慢飄下來的。"],
+["港口銀行家", "終於輪到錢去加班", "他把以前熬夜的本事全拿來管金庫，生意橫跨三座港口。銀行下午三點準時關門，門口寫著：「錢在加班，我們沒有。」"],
+["冬眠大師", "請假請出一個王國", "他累倒了好幾次，終於學會請假。現在他在棉被裡建立了自己的王國，國民有一隻貓、一隻兔子，國歌是打呼聲。"],
+["燈塔守護人", "不回天上，留下來了", "他撕掉了天上寄來的第八份聘書，拿去墊湯鍋。每天日落時點亮燈塔，然後坐下來，陪你把晚餐慢慢吃完。"]
+];
+const AS={f:A,m:AM},VS={f:V,m:VM},ES={f:E,m:EMALE};
+function apply(v,d){return v.map((x,i)=>Math.max(0,x+d[i]))}
+function act(v,k,A){ // 疲勞到 10 就累倒，這個月沒有收穫
+ const d=A[k][1];if(v[4]+d[4]>=10){const n=v.slice();n[4]=3;return{v:n,sick:1}}return{v:apply(v,d),sick:0}}
+const LOW=13;
+const end=(v,sick)=>{const s=v.slice(0,4);return sick>=2?6:v[5]>=220?5:Math.min(...s)>=10?4:Math.max(...s)<=LOW?7:s.indexOf(Math.max(...s))}; // 7 是沒有特別突出
+/*END*/
+const app=document.getElementById('app'),K='star-endings',esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let got=[];try{got=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const LINK=/github\.io$/.test(location.hostname)?'\n'+location.origin+location.pathname:''; // 放上 GitHub 後，分享文字自動帶網址
+const HINT=['把智慧練到最高','把勇氣練到最高','把才藝練到最高','把溫柔練到最高','四項能力都到 10 以上，超難','努力打工，金幣存到 220','一年內累倒兩次以上……別太拚','常放假，能力平平淡淡就好'];
+const no=(x,i)=>i==7?(x=='m'?15:14):i+(x=='m'?7:0),id=()=>no(g.x,g.e); // 圖鑑編號：女生 0-6、14，男生 7-13、15
+let g={p:'home',n:'璃璃',m:0,v:NEW(),sick:0,r:null,e:0,x:'f'};
+// 主角圖片看這裡：換圖就改檔名
+const ART={f:'star-female.jpg',m:'star-male.jpg'},NAME={f:'女生',m:'男生'},DEF={f:'璃璃',m:'小辰'};
+const tx=t=>g.x=='m'?t.replace(/她/g,'他').replace(/小姑娘/g,'年輕人').replace(/手很小，但/g,'手很冷，但').replace(/小星靈/g,'星靈').replace(/女王/g,'國王'):t;
+// 挑當月故事：同一年絕不重複，也會先挑以前沒看過的
+let seen={};try{seen=JSON.parse(localStorage.getItem('star-lines'))||{}}catch(e){}
+function story(key,list){
+ const used=(g.used??={})[key]??=[],all=list.map((_,i)=>i);let p=all.filter(i=>!used.includes(i));if(!p.length)p=all;
+ let q=p.filter(i=>!(seen[key]||[]).includes(i));if(!q.length){seen[key]=[...used];q=p}
+ const i=q[Math.floor(Math.random()*q.length)];used.push(i);(seen[key]??=[]).push(i);
+ try{localStorage.setItem('star-lines',JSON.stringify(seen))}catch(e){}return list[i]}
+const pic=x=>`<img src="${ART[x]}" alt="${NAME[x]}主角">`;
+for(const x of 'mf')for(let i=0;i<7;i++)new Image().src='star-'+x+i+'.jpg';
+const pick=()=>`<div class="pick">${['f','m'].map(x=>`<button data-x="${x}" aria-pressed="${g.x==x}">${pic(x)}<span>${NAME[x]}</span></button>`).join('')}</div>`;
+function scene(mood,kit){
+ const s=Math.min(3,Math.floor(g.m/3)),pc=['#ffd3e0','#fff3a8','#e8742e','#ffffff'][s],tint=['#ff9fc014','#4fd0ff14','#ff8a1f22','#a9d4ff2a'][s];
+ const dots=[...Array(20)].map((_,i)=>{const x=(i*83+20)%400,y=(i*i*37+i*13+14)%290;return s==1||s==3?`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="${pc}" opacity=".9"/>`:`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.5" fill="${pc}" opacity=".9" transform="rotate(${i*40} ${x} ${y})"/>`}).join('');
+ const star=mood=='happy'?[[40,60],[352,110],[62,210]].map(([x,y])=>`<path d="M${x} ${y-16}q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16z" fill="#fff6c4"/>`).join(''):'';
+ if(g.p=='end')return `<div class="scene" style="--f:blur(14px) brightness(.9)"><img src="star-e${g.x}${g.e}.jpg" alt=""><img class="face" src="star-e${g.x}${g.e}.jpg" alt="${ES[g.x][g.e][0]}"><span class="tag">一年後</span></div>`;
+ const t=g.p=='end'?'一年後':kit>=0?['見習魔法師','見習騎士','見習樂師','見習守護者'][kit]:tx('小星靈');
+ const k=g.p=='end'?[0,1,2,3,-1,4,6][g.e]:g.p=='r'?(g.r.sick?6:g.r.k>=0?g.r.k:-1):-1; // 6 是累倒休息圖
+ return `<div class="scene" style="--f:${mood=='tired'&&k!=6?'saturate(.4) brightness(.75)':mood=='happy'?'brightness(1.06)':'none'}">${k>=0?`<img src="star-${g.x+k}.jpg" alt="${k==6?'累倒休息中':AS[g.x][k][0]}">`:pic(g.x)}<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="300" fill="${tint}"/>${dots}${star}</svg><span class="tag">${t}</span>${mood=='tired'?'<span class="tag r">好累……</span>':''}</div>`}
+const kit=()=>{const s=g.v.slice(0,4),M=Math.max(...s);return M>=8?s.indexOf(M):-1};
+const stats=()=>`<div class="stats">${[0,1,2,3].map(i=>`<div>${S[i]} ${g.v[i]}<i><u style="width:${Math.min(100,g.v[i]*4)}%"></u></i></div>`).join('')}</div><div class="stats" style="grid-template-columns:minmax(0,1fr)"><div class="f">疲勞 ${g.v[4]}／10${g.v[4]>=7&&g.p!='end'?tx('，她快累倒了，該放假了'):''}<i><u style="width:${g.v[4]*10}%"></u></i></div></div>`;
+const diff=d=>`<div class="d">${d.map((x,i)=>x?`<span>${S[i]} ${x>0?'+':''}${x}</span>`:'').join('')}</div>`;
+const month=()=>`<div class="bar"><span>第 ${g.m+1} 個月，共 12 個月</span><span>${'春夏秋冬'[Math.floor(g.m/3)]}季</span><span>金幣 ${g.v[5]}</span></div>`;
+function draw(){
+ const n=esc(g.n);
+ if(g.p=='home')app.innerHTML=`<h1>星燈塔養成日記</h1><p>你是海邊燈塔的守護人。某天晚上，${g.x=="m"?"一位在天上加班過度的星靈，端著咖啡從星空掉了下來":"一位小星靈從星空掉了下來"}，掉在你家的棉被堆裡。你有一年的時間，陪${tx("她")}找到想成為的樣子。</p>${pick()}<label for="nm">取個名字<input id="nm" maxlength="8" value="${n}"></label><button class="go" data-a="start">點亮燈塔</button><p>約 5 分鐘，男女劇情不同，共 16 種結局，已收集 ${got.length} 種</p>`;
+ if(g.p=='m')app.innerHTML=`${scene(g.v[4]>=7?'tired':'normal',kit())}${month()}${stats()}<h2>這個月，${n}要做什麼？</h2><div class="acts">${AS[g.x].map((a,i)=>`<button data-k="${i}" ${g.v[5]+a[1][5]<0?'disabled':''}><img src="star-${g.x+i}.jpg" alt="">${a[0]}<small>${a[1].map((x,j)=>x?`<span style="white-space:nowrap">${S[j]}${x>0?'+':''}${x}</span>`:'').filter(Boolean).join(' ')}</small></button>`).join('')}</div>`;
+ if(g.p=='r')app.innerHTML=`${scene(g.r.sick?'tired':'happy',kit())}${month()}${stats()}<div class="card"><h2>${tx(g.r.t)}</h2>${g.r.d?diff(g.r.d):''}</div><button class="go" data-a="next">翻到下一頁</button>`;
+ if(g.p=='v'){const e=VS[g.x][Math.floor(g.m/3)];app.innerHTML=`${scene('normal',kit())}${month()}<div class="card"><h2>${tx(e.q)}</h2>${tx(e.s)}</div>${e.o.map((o,i)=>`<button data-o="${i}">${tx(o[0])}</button>`).join('')}`}
+ if(g.p=='end'){const e=ES[g.x][g.e];app.innerHTML=`${scene(g.e==6?'tired':'happy',g.e<5?g.e:-1)}<h1>${tx(e[0])}</h1><div class="card"><p>${n}，${e[1]}</p>${tx(e[2])}</div>${stats()}<button class="go" data-a="start">再陪${tx("她")}一年</button><button data-a="copy">複製結局，分享給朋友</button><button data-a="home">換主角、換名字</button><div class="card"><h2>結局圖鑑 ${got.length}／16</h2><p>每種玩法會走到不同結局，暗暗的是還沒遇到的。猜得出來是誰嗎？</p>${['f','m'].map((x,k)=>`<p>${NAME[x]}版</p><ul class="got" style="margin-bottom:18px">${ES[x].map((e,i)=>{const y=got.includes(no(x,i));return `<li class="${y?'y':'n'}"><img src="star-e${x}${i}.jpg" alt="" loading="lazy"><b>${y?e[0]:'？？？'}</b><small>${y?e[1]:HINT[i]}</small></li>`}).join('')}</ul>`).join('')}</div>`}
+}
+app.addEventListener('input',e=>{if(e.target.id=='nm')g.n=e.target.value});
+// ===== 音樂：[檔名, 一輪幾秒]。換成自己的 MP3 時，秒數填 0 就會整首循環 =====
+const SONG={f:['star-music-f.mp3',55.38462],m:['star-music-m.mp3',45.71429]};
+const hz=m=>440*2**((m-69)/12);
+function note(c,out,m,t,len,type,vol){
+ const o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=hz(m);
+ a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.012);a.gain.exponentialRampToValueAtTime(.0008,t+len);
+ o.connect(a).connect(out);o.start(t);o.stop(t+len+.03)}
+let AC=null,OUT,MU,src=null,cur='',on=true;const buf={};try{on=localStorage.getItem('game-music')!='off'}catch(e){}
+async function tick(){
+ if(!AC||!on)return;const k=song(),[file,len]=SONG[k];
+ if(k==cur){src?.playbackRate.setTargetAtTime(pace(),AC.currentTime,.4);return}
+ cur=k;try{buf[k]=buf[k]||await fetch(file).then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n)))}catch(e){if(cur==k)cur='';return}
+ if(cur!=k)return;src?.stop();src=AC.createBufferSource();src.buffer=buf[k];src.loop=true;src.playbackRate.value=pace();
+ if(len){src.loopStart=.2;src.loopEnd=.2+len}src.connect(MU);src.start(0,len?.2:0)}
+function wake(){if(!on)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=.55;OUT.connect(AC.destination);MU=AC.createGain();MU.gain.value=.2;MU.connect(AC.destination)}setVol();AC.resume();tick()}catch(e){}}
+function sfx(ms,type='triangle',gap=.09){if(AC&&on&&AC.state=='running')ms.forEach((m,i)=>note(AC,OUT,m,AC.currentTime+.02+i*gap,.35,type,.2))}
+const mb=document.getElementById('music'),vp=document.getElementById('vol'),mute=document.getElementById('mute'),vm=document.getElementById('vm'),vs=document.getElementById('vs');
+let VO={m:35,s:50};try{VO={...VO,...JSON.parse(localStorage.getItem('game-vol'))}}catch(e){}
+const setVol=()=>{if(AC){MU.gain.setTargetAtTime((VO.m/100)**1.5*.5,AC.currentTime,.05);OUT.gain.setTargetAtTime((VO.s/100)**1.5*1.4,AC.currentTime,.05)}};
+vm.value=VO.m;vs.value=VO.s;
+function icon(){mb.setAttribute('aria-label','音量設定');mute.textContent=on?'全部靜音':'打開聲音';mb.innerHTML=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z" fill="currentColor"/>${on?'<path d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/>':'<path d="M16 9.500l5 5m0-5l-5 5"/>'}</svg>`}
+mb.onclick=()=>{vp.hidden=!vp.hidden;mb.setAttribute('aria-expanded',!vp.hidden)};
+for(const [el,k] of [[vm,'m'],[vs,'s']]){el.oninput=()=>{VO[k]=+el.value;if(!on){on=true;icon()}wake();setVol();try{localStorage.setItem('game-vol',JSON.stringify(VO));localStorage.setItem('game-music','on')}catch(e){}};}
+vs.onchange=()=>sfx([72,76]);
+mute.onclick=()=>{on=!on;try{localStorage.setItem('game-music',on?'on':'off')}catch(e){}on?wake():AC?.suspend();icon()};icon();
+document.addEventListener('pointerdown',e=>{if(!vp.hidden&&!vp.contains(e.target)&&!mb.contains(e.target))vp.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend();else if(AC)wake()});
+const song=()=>g.x,pace=()=>1; // 女生版音樂盒、男生版慢板吉他
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;wake();const a=b.dataset.a,{k,o}=b.dataset;
+ if(a=='copy'){navigator.clipboard.writeText(`我在「星燈塔養成日記」把${g.n}養成了【${tx(ES[g.x][g.e][0])}】！\n${[0,1,2,3].map(i=>S[i]+' '+g.v[i]).join('、')}\n你會把${tx("她")}養成什麼樣子？`+LINK).then(()=>b.textContent='複製好了',()=>b.textContent='無法複製，請直接截圖');return}
+ if(b.dataset.x){const o=g.x;g.x=b.dataset.x;if(!g.n.trim()||g.n==DEF[o])g.n=DEF[g.x];draw();return}
+ if(a=='home')g.p='home';
+ if(a=='start')g={p:'m',n:g.n.trim()||DEF[g.x],m:0,v:NEW(),sick:0,r:null,e:0,x:g.x,used:{}};
+ if(k){const x=act(g.v,+k,AS[g.x]),t=AS[g.x][k][2];g.v=x.v;g.sick+=x.sick;g.r=x.sick?{sick:1,k:-1,t:story('s'+g.x,SICK[g.x])}:{t:story(g.x+k,t),d:AS[g.x][k][1],ev:0,k:+k};g.p='r'}
+ if(o){const x=VS[g.x][Math.floor(g.m/3)].o[o];g.v=apply(g.v,x[1]);g.v[4]=Math.min(9,g.v[4]);g.r={t:x[2],d:x[1],ev:1};g.p='r'}
+ if(a=='next'){if(g.m%3==2&&!g.r.ev)g.p='v';else if(g.m==11){g.p='end';g.e=end(g.v,g.sick);if(!got.includes(id())){got.push(id());try{localStorage.setItem(K,JSON.stringify(got))}catch(e){}}}else{g.m++;g.p='m'}}
+ if(g.p=='r')g.r.sick?sfx([67,64,60,55],'sine',.16):sfx([79,83,86],'sine');
+ else if(g.p=='end')sfx([67,71,74,79,83,86],'sine',.14);else sfx([79],'sine');
+ draw();tick();scrollTo(0,0)});
+const hot=window.claude?.hot,boot=d=>{if(d?.g)g={...g,...d.g};draw()};
+hot?.snapshot?.(()=>({g}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>

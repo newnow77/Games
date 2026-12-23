@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>上班求生記</title>
+<meta name="claude:search" content="給上班族的爆笑紓壓選擇題遊戲。從早上打卡到下班，每次隨機抽 10 題職場情境題，總共 50 題，還會抽到不同的日子，理智、荷包、人緣、摸魚四項數值會跟著變，共十二種結局。開始前可選男生或女生主角。每次選擇後主角會換喜怒哀樂表情，溫暖的黏土公仔辦公室風格，有可開關的輕快配樂，手機可玩。Office life choice game, personality quiz.">
+<meta property="og:title" content="上班求生記｜你是哪一種上班族？">
+<meta property="og:description" content="10 題測出你的職場結局，看看你和同事合不合。約 3 分鐘。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd374;--ink:#3b2620;--card:#fffaf0;--red:#b5444c;--deep:#33497a;--line:#7a4a30;--pickc:#b5444c;--pickt:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:14px 16px 90px}
+h1,h2,b,button{font-weight:900}h1{text-wrap:balance;font-size:46px;line-height:1.1;margin:18px 0 8px}h2{font-size:23px;line-height:1.35;margin:0 0 8px}p{margin:0 0 12px}
+button{font-family:inherit;font-size:17px;line-height:1.4;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;width:100%;text-align:left;cursor:pointer;box-shadow:0 4px 0 #7a4a30;margin:0 0 12px}
+button:active{transform:translateY(4px);box-shadow:none}button:focus-visible{outline:4px solid #33497a;outline-offset:2px}
+.go{background:var(--red);color:#fff;text-align:center;font-size:20px}.mid{text-align:center}
+.scene{position:relative;aspect-ratio:4/3;overflow:hidden;border:2px solid var(--line);border-radius:18px;background:var(--deep)}
+.scene>img,.scene>svg,.pick img,.pick svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene>*:not(.tag):first-child{filter:var(--f)}.scene>img{transition:filter .6s}.scene>.face{object-position:top;animation:pop .35s}@keyframes pop{from{transform:scale(1.08)}}.sky{position:absolute;inset:0;mix-blend-mode:multiply}.tag{position:absolute;left:10px;top:10px;background:var(--deep);color:#fff;border-radius:10px;padding:3px 12px;font-size:15px}.tag.r{left:auto;right:10px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.pick button{position:relative;aspect-ratio:3/4;overflow:hidden;padding:0;margin:0;background:var(--deep)}
+.pick button[aria-pressed=true]{outline:5px solid var(--pickc);outline-offset:0}
+.pick span{position:absolute;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:8px;text-align:center}
+.pick [aria-pressed=true] span{background:var(--pickc);color:var(--pickt)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.stats div{font-size:14px;line-height:1.5}.stats i{display:block;height:12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden}
+.stats u{display:block;height:100%;background:#d9552e;transition:width .5s}
+.up{color:#0a6b3b}.dn{color:#b3200f}
+.card{color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.d span{display:inline-block;margin-right:14px;font-weight:900}
+.got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:13px;padding:0;margin:0;list-style:none}
+.shake{animation:s .35s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:14px;width:52px;height:52px;min-height:0;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff}
+.got li{display:grid;grid-template-columns:52px minmax(0,1fr);align-content:center;gap:0 8px;padding:5px;border-radius:12px;border:1px dashed var(--line);line-height:1.3}.got li.y{border-style:solid;background:#ffe7a8}
+.got img{width:52px;height:52px;border-radius:9px;object-fit:cover;grid-row:span 2}.got .n img{filter:grayscale(1) brightness(.55) blur(1.5px)}.got b{font-size:14px;align-self:end}.got small{font-size:13px}
+#vol{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:76px;width:min(270px,calc(100vw - 28px));margin:0;box-shadow:0 6px 24px #0004;z-index:2}#vol[hidden]{display:none}#vol label{display:block;margin:0 0 10px;font-size:15px}#vol input{display:block;width:100%;height:32px;min-height:0;padding:0;margin:0;border:0;background:none;accent-color:var(--deep);box-shadow:none}#vol button{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app" aria-live="polite"></main><button id="music" type="button"></button><div id="vol" class="card" hidden><label for="vm">音樂音量<input id="vm" type="range" min="0" max="100" step="5"></label><label for="vs">按鈕音效<input id="vs" type="range" min="0" max="100" step="5"></label><button id="mute" type="button"></button></div>
+<script>{
+/*LOGIC*/
+const S=['理智','荷包','人緣','摸魚'];
+// 改題目看這裡：t 時間、q 標題、s 情境、o 選項 [文字, [理智,荷包,人緣,摸魚], 回饋]
+const Q=[
+{t:'08:58',q:'電梯門快關了，裡面只有老闆',s:'離遲到剩兩分鐘。他看到你了。你也看到他看到你了。',o:[
+['衝進去，開始聊天氣',[-2,1,2,0],'你說「今天好熱」，他說「嗯」。剩下的 11 層樓，你讀完了整張電梯保養紀錄。'],
+['假裝蹲下來綁鞋帶',[1,0,0,2],'完美避開。只是你今天穿的是懶人鞋。'],
+['走樓梯，順便運動',[1,1,-1,0],'爬到 7 樓時，你開始認真回顧自己的一生。但沒有遲到。']]},
+{t:'09:12',q:'主管傳來訊息：「在嗎？」',s:'然後就沒有然後了。對話框顯示「正在輸入…」已經三分鐘。',o:[
+['秒回：「在！請說！」',[-2,2,1,0],'他回：「沒事，等一下說。」這個等一下，折磨了你整個早上。'],
+['先不讀，從通知列偷看',[1,0,0,2],'你練成了不點開也能讀完全文的絕技，建議寫進履歷。'],
+['回一張「收到」貼圖',[1,0,2,0],'還不知道收到什麼，但貼圖很可愛，氣氛很好。']]},
+{t:'10:00',q:'「這個會很快，五分鐘就好」',s:'現在是第 73 分鐘。有人說：「那我們再回到第一頁。」',o:[
+['認真做筆記',[-2,2,1,0],'筆記第一行：會議目的。第二行：不知道。第三行：畫了一隻狗。'],
+['表情凝重，其實在想午餐',[1,0,0,2],'主管說你今天特別投入。你確實很投入，在雞腿和排骨之間。'],
+['勇敢問：「所以結論是？」',[2,0,1,0],'全場安靜三秒，接著所有人用看英雄的眼神看你。結論是：下次再開會。']]},
+{t:'11:28',q:'客戶說：「差不多了，再改一點點」',s:'「字大一點，但不要太大。要活潑，但是穩重。你懂我的感覺。」檔名已經是「最終版_真的最終_7」。',o:[
+['好的，馬上改！',[-2,3,0,0],'改到第 12 版，客戶說：「還是第一版好。」'],
+['原檔再寄一次，說改好了',[1,1,0,1],'客戶：「對！就是這個感覺！」你對人類的感官有了新的認識。'],
+['拉同事一起討論「感覺」',[0,0,3,0],'三個人圍著螢幕瞇眼睛，沒人懂，但友情升溫了。']]},
+{t:'12:03',q:'同事說：「午餐我都可以啊」',s:'你提了便當、麵、水餃。他說：「嗯……還有別的嗎？」',o:[
+['繼續提議，直到他滿意',[-2,0,3,0],'第 9 個提議成功了。是你一開始說的便當。'],
+['「那你慢慢想，我先走」',[3,0,-1,0],'一個人吃飯，世界好安靜，滷蛋好香。'],
+['吃自己帶的便當',[0,3,0,0],'省下 120 元。然後下午茶花了 150 元。']]},
+{t:'14:07',q:'眼皮正在下班，但你還沒有',s:'螢幕上的字開始跳舞。你隱約感覺到，背後站了一個人。',o:[
+['皺眉盯螢幕，狂按 Alt+Tab',[-1,1,0,2],'視窗切換 27 次，看起來像在拯救公司。其實只開了兩個視窗。'],
+['去廁所，進行一場心靈之旅',[2,0,-1,3],'坐了 18 分鐘，腿麻了，但這 18 分鐘是有薪水的。'],
+['泡今天的第四杯咖啡',[-1,2,1,0],'心跳很快，效率沒有。但你在茶水間聽完了三個八卦。']]},
+{t:'15:15',q:'有人喊：「要不要訂飲料？」',s:'原本死氣沉沉的辦公室，突然有 14 個人站了起來。',o:[
+['我來統計！',[-2,-1,4,0],'半糖少冰、微糖去冰、無糖熱的換燕麥奶……你終於明白什麼叫專案管理。'],
+['跟一杯，全糖加珍珠',[3,-1,1,0],'今天的你值得。昨天和前天的你也這麼說。'],
+['不用，我喝水',[-1,3,0,0],'你喝著公司的免費開水，看著大家搖飲料。錢包笑了，你沒有。']]},
+{t:'16:21',q:'「這個你比較會，幫我一下」',s:'他上次說的「一下」是兩個禮拜。他這次還帶了一包餅乾。',o:[
+['好啦，拿來',[-2,0,3,0],'餅乾還沒吃完，你已經變成這個案子的負責人。'],
+['「我教你，你來做」',[2,1,0,0],'他聽了兩分鐘：「啊，我突然想到我自己可以處理。」'],
+['「我剛好要去開會！」',[1,0,-1,3],'你抱著筆電，在樓梯間開了一場只有你自己的會。']]},
+{t:'17:56',q:'「臨時有個小東西，不急」',s:'「明天早上九點前給我就好。」你的手，剛剛才摸到關機鍵。',o:[
+['好的，今晚弄給您',[-3,4,0,0],'小東西共 48 頁。你和警衛成為了朋友。'],
+['「明早九點，我來確認需求」',[3,0,0,0],'他愣了一下說：「喔，其實下週也可以。」原來如此。'],
+['螢幕突然變黑：「我在更新」',[0,0,-1,4],'更新進度 3%。你對著黑畫面嘆氣，演技值得一座獎。']]},
+{t:'18:01',q:'下班時間到了，沒有人動',s:'所有人都在偷看別人。鍵盤聲特別大聲，但沒有人真的在打字。',o:[
+['第一個站起來：「我先走囉！」',[4,0,0,0],'三秒後，整個辦公室跟著站起來。你是今天的自由女神。'],
+['再撐一下，等主管先走',[-2,3,0,0],'主管也在等你們先走。你們一起撐到了八點。'],
+['揪大家一起去吃宵夜',[0,-1,3,1],'說好不聊工作。結果罵了兩個小時工作，非常療癒。']]}
+];
+// 女生版題目，格式相同
+const QF=[
+{t:'08:57',q:'剛坐下，同事問：「妳今天很累嗎？」',s:'妳昨晚睡了九個小時，精神超好。妳只是今天沒化妝。',o:[
+['「對，超累的」，順勢裝虛弱',[1,0,0,3],'整個早上沒人敢派工作給妳。妳決定明天也不化。'],
+['「沒有啊，這是我的原廠設定」',[3,0,0,0],'他愣住了。妳氣色瞬間變得非常好。'],
+['默默拿出口紅補一下',[-1,0,3,0],'補完，他說：「欸妳今天有精神耶！」前後相差 40 秒。']]},
+{t:'09:20',q:'冷氣戰爭開打，現在 19 度',s:'怕熱派坐在風口喊舒服，妳披著毯子、抱著暖暖包，像在登玉山。',o:[
+['趁沒人，偷偷調到 26 度',[2,0,-1,2],'十分鐘後有人說：「冷氣是不是壞了？」妳跟著一臉擔心。'],
+['發起投票，民主解決',[-2,0,4,0],'討論了 87 則訊息，結論是 22.5 度。冷氣沒有 .5。'],
+['再加一件外套，專心工作',[-1,3,0,0],'妳現在有四層。打字時手肘彎不太起來。']]},
+{t:'10:15',q:'妳的提案，被別人再講了一次',s:'妳說的時候全場安靜。三分鐘後他換個語氣講，大家說：「這個好！」',o:[
+['「謝謝你幫我複習一遍」',[3,1,-1,0],'全場安靜，然後有人笑出來。會議紀錄上寫的是妳的名字。'],
+['會後寄信，附上提案和日期',[0,4,0,0],'標題：「補充我稍早的提案」。字字溫柔，刀刀見骨。'],
+['算了，開始在筆記本畫貓',[1,0,0,3],'妳畫了一隻正在翻白眼的貓。它是今天會議最大的產出。']]},
+{t:'11:40',q:'印表機又卡紙了',s:'不知道為什麼，全辦公室的人都轉頭看妳。妳只是上次成功修好過一次。',o:[
+['捲起袖子，打開側蓋',[-2,0,4,0],'妳滿手碳粉，印表機活了。大家鼓掌，並決定永遠不找廠商。'],
+['「上次是它自己好的」',[2,0,0,1],'其實是妳拍了它兩下。這個祕密妳會帶進墳墓。'],
+['改用傳檔案，拯救地球',[1,2,0,0],'主管說好環保。然後請妳把檔案印出來給他。']]},
+{t:'12:10',q:'午餐時間，姊妹群組跳出 99+',s:'第一則寫著：「我跟妳們說一件事，但不要說出去。」',o:[
+['從第一則開始認真爬',[2,0,1,1],'爬完剛好一點半。飯冷了，心是熱的。'],
+['直接問：「懶人包？」',[0,1,3,0],'對方傳來 14 段語音，每段 59 秒。這就是懶人包。'],
+['關掉手機，好好吃飯',[2,2,-1,0],'妳吃到了熱的飯。晚上才知道，自己錯過了年度大事。']]},
+{t:'13:50',q:'團購表單傳到妳面前',s:'「再一個人就免運了！」妳本來不餓，也不需要 12 入的蛋捲。',o:[
+['好啦，我湊',[1,-2,4,0],'妳的抽屜現在有蛋捲、辣椒醬、奶凍捲和三包不知道誰的堅果。'],
+['「我在減肥」，然後婉拒',[-1,3,0,0],'兩小時後妳站在分享區：「這個可以試吃嗎？」'],
+['研究每一款，研究很久',[1,0,0,3],'妳做了比較表，含熱量與單價。是本週最完整的一份報告。']]},
+{t:'15:05',q:'尾牙表演，主辦人對妳微笑',s:'「就跳一下下，很簡單的！」他手上已經有一件亮片背心，還是妳的尺寸。',o:[
+['好……我跳',[-3,1,4,0],'影片在公司群組置頂了三個月。連總經理都會跳妳那一段。'],
+['「我負責放音樂」',[2,0,1,1],'妳按下播放鍵，坐下，看別人發光。這才是人生。'],
+['提議改成主管表演',[2,0,2,0],'全場瘋狂附議。主管的笑容，慢慢凝固了。']]},
+{t:'16:30',q:'主管說：「這版很好，但是……」',s:'妳做了三天的簡報。他說想看看「另一種可能」，但說不出是哪一種。',o:[
+['當場打開另外兩個版本',[-2,4,0,0],'妳早就準備好了。他選了第一版。妳也早就知道了。'],
+['「您說說看，我記下來」',[2,1,0,0],'他說了十分鐘，最後說服了自己：「其實現在這樣就很好。」'],
+['換個底色，明天再給他看',[1,0,0,3],'他說：「對嘛！整個不一樣了！」是的，淺藍變成了淺淺藍。']]},
+{t:'17:48',q:'妳開始收包包，拉鍊聲特別大',s:'隔壁突然轉頭：「欸，妳要走囉？那妳順便……」',o:[
+['「好，什麼事？」',[-3,1,3,0],'順便寄信、順便關燈、順便聽他講感情問題。現在是七點半。'],
+['「我順便先走囉！」',[4,0,-1,0],'妳轉身的速度，讓髮尾畫出一道完美的弧線。'],
+['慢慢把包包放回去，假裝在找東西',[0,1,0,3],'妳在包包裡翻了 12 分鐘，精準撐到六點整。']]},
+{t:'18:06',q:'電梯裡，剛好跟主管一起下樓',s:'他看著妳的帆布包、水壺和運動鞋：「晚上有活動啊？」',o:[
+['「有，跟我的沙發有約」',[4,0,0,0],'他笑了，小聲說：「我也想。」原來大家都是人。'],
+['「回家再把報告看一下」',[-2,4,0,0],'說完妳就後悔了，因為他說：「那我等妳的信。」'],
+['「要不要一起吃火鍋？」',[-1,-1,4,0],'妳只是客套，他當真了。現在有八個人要去，妳負責訂位。']]}
+];
+// 每題三個選項的表情：0 喜 1 怒 2 哀 3 樂（圖檔 m0～m3、f0～f3）
+const MO={m:['202','103','231','130','132','030','132','203','203','313'],f:['310','312','310','231','312','023','203','103','130','321']};
+// 結局圖鑑的小字，10 字以內
+const TAG={m:['六點整，人已在雲上','薪水在哪，我就在哪','哪裡需要，貼哪裡','廁所就是我的研究室','三碗水，一滴都沒灑','人在座位，心在墾丁'],f:['天塌下來，先喝口茶','我的功勞，一毛不少','八卦直達，全年無休','妳有看到我嗎？沒有','火鍋與工作都要顧好','笑容還在，系統已停']};
+// ===== 加開題庫 =====
+// 每個時段有 3 種題目（原本的＋下面兩組），每次上班各抽 1 題。e 是三個選項的表情：0 喜 1 怒 2 哀 3 樂
+const Q2=[
+{t:'08:55',e:'231',q:'早餐店阿姨喊：「帥哥，一樣嗎？」',s:'你其實三個月前就想換口味了，但她笑得好親切。',o:[
+['「對，一樣，謝謝阿姨」',[-1,0,3,0],'第 91 天的培根蛋餅。你和它，已經像家人一樣無話可說。'],
+['鼓起勇氣：「今天換蘿蔔糕」',[3,-1,0,0],'阿姨愣了一下：「長大了喔。」你今天走路有風。'],
+['改用手機點餐，站遠一點等',[1,0,-1,2],'阿姨大喊你的手機末三碼，整條街都回頭看你。']]},
+{t:'09:18',e:'103',q:'群組 150 則未讀，最後一則標了你',s:'只寫著：「這個麻煩你處理一下。」沒有人說「這個」是哪個。',o:[
+['從第一則開始爬',[-2,3,0,0],'爬了 40 分鐘，前 149 則都在討論中午吃什麼。'],
+['先回「收到」，再慢慢想',[1,0,2,1],'大家放心地散了。只剩你一個人，面對宇宙的謎題。'],
+['「可以幫我摘要一下嗎？」',[2,1,0,0],'對方想了很久：「好像……已經解決了。」']]},
+{t:'10:08',e:'203',q:'主管問：「有沒有人想分享想法？」',s:'全場同時低頭。空氣安靜到聽得見冷氣在轉。',o:[
+['好吧，我來',[-1,3,1,0],'你講了三分鐘，主管說：「很好，那就你負責。」'],
+['認真研究手上這支筆',[0,0,0,3],'0.5 的，日本製，筆芯剩三分之一。你從來沒有這麼了解一支筆。'],
+['「我覺得阿明很有想法」',[2,0,-1,1],'阿明抬起頭，看你的眼神，你一輩子都忘不掉。']]},
+{t:'11:35',e:'231',q:'電腦說要更新，剩餘時間兩小時',s:'你沒有按同意。它也沒有問你。',o:[
+['打給資訊部求救',[-1,1,2,0],'「你有重開機嗎？」「它自己一直在重開機。」'],
+['天意如此，去便利商店',[2,-1,0,3],'你在冷氣最強的那一區站了 25 分鐘，買了一瓶水。'],
+['用手機把報告打完',[-2,4,0,0],'自動選字把「敬請指教」改成「敬請止咳」，已經寄出了。']]},
+{t:'12:08',e:'230',q:'便當店只剩最後一支雞腿',s:'你排了 20 分鐘，終於輪到你。回頭一看，後面是主管。',o:[
+['「您先，我吃排骨就好」',[-2,1,3,0],'他說謝謝，轉頭點了素食。雞腿被第三個人買走了。'],
+['「一個雞腿，謝謝」',[4,0,-1,0],'你在他的注視下啃完整支。這是你今年最勇敢的一餐。'],
+['買下來，分他一半',[1,0,2,0],'你們在會議室分雞腿，氣氛很奇妙，好像加入了什麼組織。']]},
+{t:'14:12',e:'032',q:'你發現，今天的襯衫穿反了',s:'標籤在外面，從早上八點到現在。你開了兩個會，沒有任何人說。',o:[
+['去廁所，若無其事地換回來',[1,0,0,2],'回來時同事說：「咦，你換衣服喔？」原來他們都有看到。'],
+['宣布這是今年最新的穿法',[3,0,2,0],'下午三點，真的有一個實習生跟著反穿了。'],
+['一個一個回想今天見過誰',[-3,2,0,0],'客戶、總經理、還有警衛。你決定把這個月都請假。']]},
+{t:'15:20',e:'130',q:'同事神祕地說：「想改變人生嗎？」',s:'他拿出一本型錄，和一杯顏色不太自然的飲料。',o:[
+['有禮貌地聽完',[-2,-1,3,0],'一小時後，你多了三罐酵素，和一個叫「夢想家」的群組。'],
+['「我上禮拜剛改變過了」',[3,1,0,0],'他翻遍了話術手冊，找不到這一題怎麼回。'],
+['「等我一下，我去廁所」',[1,0,-1,3],'你在裡面待到他下班。你的人生，的確有一點改變。']]},
+{t:'16:28',e:'132',q:'主管說：「你最近表現不錯」',s:'然後他停了三秒。這三秒，你把整個職涯都想過一遍。',o:[
+['「沒有沒有，是大家幫忙」',[-1,2,2,0],'「那你再多帶一個案子吧。」謙虛，是要付出代價的。'],
+['「那請問可以加薪嗎？」',[2,3,-1,0],'他笑得很大聲，你也跟著笑。你們笑的，好像不是同一件事。'],
+['屏住呼吸，等他說「但是」',[-2,0,1,1],'沒有但是，他真的只是想稱讚你。你反而更害怕了。']]},
+{t:'17:52',e:'203',q:'客戶來電：「方便講兩分鐘嗎？」',s:'你跟這位客戶講過電話。他的兩分鐘，曾經橫跨了一個日落。',o:[
+['接了，拿出筆記本',[-3,4,1,0],'第 58 分鐘，他說：「好，那我們進入正題。」'],
+['「我寄信跟您確認重點」',[3,1,0,0],'信寫了三行，事情就解決了。你發現了文明的力量。'],
+['「喂？喂？訊號不太好……」',[1,0,-1,3],'他說：「你用的是公司市話耶。」']]},
+{t:'18:04',e:'230',q:'大家揪吃飯，但你想回家打電動',s:'「就差你一個！」八雙眼睛看著你。隊友也正在線上等你。',o:[
+['好……我去',[-2,-1,4,0],'你在熱炒店用手機打完一場，輸了，但是炒蛤蜊很好吃。'],
+['「我家貓今天要生了」',[2,0,-1,2],'「你不是沒有養貓嗎？」「……所以才需要趕快回去。」'],
+['老實說：「我想回家耍廢」',[4,0,1,0],'安靜了兩秒，有三個人說：「其實我也是。」聚餐取消，全員得救。']]}
+];
+const QF2=[
+{t:'08:54',e:'130',q:'新鞋第一天，離公司還有 800 公尺',s:'妳的後腳跟已經開始抗議。它說它想回家，妳也想。',o:[
+['為了美，咬牙走完',[-2,0,3,0],'同事說：「鞋子好好看！」妳微笑，眼角有一點淚光。'],
+['拿出包包裡的夾腳拖',[3,0,-1,1],'妳穿著套裝配夾腳拖，走出了海島型國家的氣勢。'],
+['叫計程車，800 公尺',[2,-2,0,1],'司機確認了三次地址。跳表都還來不及跳。']]},
+{t:'09:25',e:'003',q:'同事說：「這件好好看，哪裡買的？」',s:'夜市，199 元，妳還殺了價。',o:[
+['誠實說：「夜市，199！」',[2,1,2,0],'她倒吸一口氣，全辦公室放下工作，跟妳要地址。'],
+['「朋友從國外帶回來的」',[0,0,1,3],'標籤露了出來，上面寫著：「不挑款 199」。'],
+['「要不要一起團購？」',[1,-1,4,0],'禮拜五那天，部門有七個人撞衫，看起來像一支合唱團。']]},
+{t:'10:20',e:'130',q:'輪到妳報告，會議只剩兩分鐘',s:'妳準備了 32 頁。前一個人講笑話就用掉了 20 分鐘。',o:[
+['用三倍速講完',[-2,4,0,0],'大家聽完起立鼓掌，沒有人知道妳說了什麼。'],
+['「重點都在附件，請看」',[3,0,0,2],'妳三秒結束。這是公司成立以來，評價最高的一次報告。'],
+['「我需要大家多留五分鐘」',[1,3,-1,0],'妳講了四分五十秒，準時結束。主管默默記下了妳的名字。']]},
+{t:'11:45',e:'203',q:'「妳字比較漂亮，卡片妳來寫」',s:'退休卡、生日卡、滿月卡。妳去年總共寫了 41 張。',o:[
+['好啦，拿來',[-1,0,4,0],'妳寫到手痠，順便幫沒空的人，想好了他們的感動。'],
+['「我教你，寫字很療癒喔」',[3,0,0,0],'他寫了三個字，墨水滴在壽星的名字上，從此再也不敢找妳。'],
+['找一個手寫字體，印出來',[1,0,0,3],'大家都說：「妳的字真的好漂亮。」']]},
+{t:'12:15',e:'132',q:'冰箱裡，妳的布丁不見了',s:'妳寫了名字，還畫了一個生氣的臉。空盒子被洗得很乾淨，放回原位。',o:[
+['貼公告：「我知道是誰」',[1,0,-1,3],'妳根本不知道是誰，但下午有四個人跑來跟妳道歉。'],
+['再買兩個，一個寫「請吃我」',[2,-1,3,0],'兩個都還在，旁邊多了一張紙條：「對不起，謝謝妳。」'],
+['展開調查，比對湯匙',[-2,2,0,2],'查到最後，發現是妳昨天加班的時候，自己吃掉的。']]},
+{t:'13:58',e:'301',q:'櫃台廣播：「妳有五個包裹！」',s:'全公司都聽到了。包括昨天聽妳說「這個月要省錢」的那幾位。',o:[
+['「都是公司要用的」',[-1,0,0,3],'其中一箱上面印著：「貓咪造型泡腳桶」。'],
+['當場開箱，大家一起看',[2,-1,3,0],'氣氛像聖誕節。妳還順便賣掉了兩樣。'],
+['下班再一次搬回去',[-1,3,0,0],'妳抱著五個箱子擠捷運，看不到路，路人都以為是箱子在走。']]},
+{t:'15:12',e:'201',q:'同事在茶水間哭，好像失戀了',s:'妳只是想裝個水。現在妳拿著空杯子，站在門口。',o:[
+['放下杯子，陪她聊聊',[-1,0,4,1],'聊完她好多了，還決定復合。妳覺得剛剛那一小時，好像白聊了。'],
+['遞上巧克力和衛生紙',[2,-1,3,0],'她吃完一整盒，說：「我沒事了，我只是餓了。」'],
+['假裝路過，來回三次',[-1,1,0,3],'第三次她說：「妳到底要不要裝水？」']]},
+{t:'16:35',e:'213',q:'主管走來，妳的螢幕上是訂房網',s:'游標正停在「無邊際泳池，僅剩一間」。',o:[
+['用光速切換視窗',[-1,2,0,2],'妳切到了另一個分頁：「沖繩四天三夜，超值機票」。'],
+['「我在研究員工旅遊」',[1,0,3,1],'「太好了，那就妳負責！」妳現在要訂 60 個人的房間。'],
+['「我下週五要請假喔」',[4,0,0,0],'他說：「好啊，那間飯店早餐很讚。」原來他也在看。']]},
+{t:'17:45',e:'303',q:'「大家留一下，拍個大合照！」',s:'妳今天素顏、鯊魚夾，還有一顆剛冒出來的痘痘。',o:[
+['站到最後一排，蹲低一點',[1,0,0,3],'照片洗出來，妳是右邊那團頭髮。非常自然。'],
+['借遍全辦公室的化妝品',[-1,0,4,0],'集合了七個人的色號，妳的臉，是今天最成功的跨部門合作。'],
+['「我來拍！」搶下相機',[3,1,1,0],'妳喊「再一張」喊了 12 次，掌握權力的感覺真好。']]},
+{t:'18:08',e:'201',q:'群組通知：「明天記得穿公司背心」',s:'妳的背心在洗衣籃的最底層，上面還有上次的火鍋湯。',o:[
+['今晚手洗，用吹風機吹乾',[-2,4,0,0],'吹到半夜十二點。隔天通知：「更正，是下禮拜。」'],
+['跟同事借一件',[1,0,3,0],'借到 XXL。妳看起來像背心出門上班，順便帶了一個人。'],
+['披外套，假裝裡面有穿',[2,0,-1,3],'主管說：「好熱喔，大家外套都脫掉吧！」']]}
+];
+// 男女共用題（女生版會自動把「你」換成「妳」）
+const QC=[
+{t:'08:59',e:'103',q:'打卡機前排了八個人',s:'第三個人忘記密碼。時間是 8 點 59 分 20 秒。',o:[
+['在心裡默默倒數',[-2,2,0,0],'你壓線成功，心跳 140。今天的有氧運動已經完成。'],
+['上前幫他一起想密碼',[0,0,4,0],'試到第四次，是他前女友的生日。全場陷入溫柔的沉默。'],
+['算了，先去買咖啡',[2,-2,0,3],'反正都遲到了，不如遲得優雅一點。']]},
+{t:'09:08',e:'130',q:'桌面上有 87 個「新增資料夾」',s:'你要找的檔案，就在其中一個裡面。去年的你，完全沒有替今天的你著想。',o:[
+['今天就把它整理乾淨',[-2,4,0,0],'整理了一個早上，你找到了 2019 年的尾牙照片，和一點點感傷。'],
+['新增第 88 個，叫「整理中」',[1,0,0,3],'全部拖進去，桌面乾乾淨淨。你覺得自己是個天才。'],
+['關掉螢幕，深呼吸',[3,0,0,0],'看不見，就不存在。這是哲學，也是檔案管理。']]},
+{t:'10:05',e:'130',q:'視訊會議，你講了三分鐘才發現靜音',s:'難怪大家的表情都這麼專注。那是在努力讀你的唇。',o:[
+['從頭再講一次',[-2,4,0,0],'第二次講得更好。但你永遠會懷念，第一次的那份真情。'],
+['「剛剛那是默劇版」',[2,0,3,0],'全場笑翻，有人截圖做成貼圖，你成了公司的名人。'],
+['「好，我沒有其他意見了」',[1,0,0,3],'主持人說：「謝謝，講得很清楚。」']]},
+{t:'11:20',e:'103',q:'信上寫「如附件」，但沒有附件',s:'而且他還設了「高重要性」，紅色驚嘆號。',o:[
+['回信提醒他',[-1,3,1,0],'他補寄了，這次有附件，但是忘了寫信的內容。'],
+['等他自己發現',[2,0,0,2],'十分鐘後，信箱連續跳出五封：「抱歉」、「抱歉重寄」、「請看這封」。'],
+['回：「收到，附件很清楚」',[2,0,1,2],'他回你：「太好了，謝謝！」這世界，就這樣順利地運轉下去。']]},
+{t:'12:10',e:'203',q:'微波爐前，有人正在熱魚',s:'味道已經抵達會議室，正在往總經理室前進。',o:[
+['忍耐，繼續排隊',[-2,1,2,0],'輪到你的時候，你的草莓蛋糕也變成了海鮮口味。'],
+['默默打開所有的窗戶',[1,0,3,0],'大家投來感激的眼神。外面的野貓，也是。'],
+['帶著便當，去公園吃',[4,0,-1,0],'樹下有風、有鳥叫，還有三個同事，也都逃出來了。']]},
+{t:'14:05',e:'301',q:'你的肚子叫了，非常大聲',s:'全辦公室剛好同時安靜。那個聲音很長，還有轉折。',o:[
+['疑惑地看向隔壁同事',[1,0,-1,3],'隔壁同事也正疑惑地看著你。你們對看了五秒。'],
+['「它說，它想要餅乾」',[2,0,3,0],'三十秒內，桌上多了四種餅乾和一根香蕉。'],
+['用力打字，把聲音蓋過去',[-1,3,0,0],'你打了一整頁的「ㄅㄅㄅㄅ」，不小心存檔了。']]},
+{t:'15:08',e:'033',q:'抽屜裡，只剩最後一包零食',s:'你一打開，就感覺到隔壁座位的視線。他連椅子都轉過來了。',o:[
+['好吧，一人一半',[1,0,3,0],'他吃完，從自己抽屜拿出一整箱：「換你選。」'],
+['仰頭，全部倒進嘴裡',[4,0,-1,0],'你嚼得很大聲，那是自由的聲音。'],
+['藏進「年度預算」資料夾',[1,1,0,3],'那是全公司最安全的地方，從來沒有人會主動打開。']]},
+{t:'16:18',e:'203',q:'「這個表很簡單」，有 43 個分頁',s:'第一頁寫著「請勿更動」。第二頁寫著「請更新」。',o:[
+['一頁一頁看完',[-3,5,0,0],'看到第 43 頁，寫著：「此檔案已停用，請見新版。」'],
+['請 AI 幫忙整理重點',[2,2,0,1],'AI 沉默了一下，回你：「您辛苦了。」'],
+['「檔案好像壞掉了耶」',[1,0,-1,3],'對方說：「對啊，它從 2016 年就壞了。」']]},
+{t:'17:58',e:'130',q:'你發現今天最重要的事，還沒做',s:'你忙了一整天，非常忙，但說不出來忙了什麼。',o:[
+['現在開始，衝刺！',[-2,4,0,0],'你用 40 分鐘做完，並且開始懷疑，前面八小時的意義。'],
+['寫進明天的待辦第一項',[2,0,0,3],'明天的你會處理的。你對明天的你，一向很有信心。'],
+['挑最小的一步做完，打勾',[3,1,0,0],'那個勾勾打得又大又漂亮。你今天，是有進度的人。']]},
+{t:'18:02',e:'130',q:'按下關機：「正在更新 1/127」',s:'下面還有一行小字：「請勿關閉電源。」包包已經背在你身上了。',o:[
+['站著，看它跑完',[-2,3,0,0],'跑到 126 的時候，它說：「更新失敗，正在還原。」'],
+['讓它自己努力，你先走',[4,0,0,0],'螢幕在黑暗中獨自發光。今天換它加班。'],
+['找隔壁一起等，順便聊天',[0,0,4,1],'他也在等，他是 88/127。你們替彼此的進度條加油。']]}
+];
+Q.forEach((q,i)=>q.e=MO.m[i]);QF.forEach((q,i)=>q.e=MO.f[i]);
+const you=s=>s.replace(/你/g,'妳');
+const QCF=QC.map(q=>({...q,q:you(q.q),s:you(q.s),o:q.o.map(o=>[you(o[0]),o[1],you(o[2])])}));
+const QS={m:[Q,Q2,QC],f:[QF,QF2,QCF]}; // [組別][時段]
+// 今天是什麼日子：每次上班隨機抽，會改變起始數值
+const DAY=[
+['星期一症候群','身體到了公司，靈魂還躺在星期天。',[-2,0,0,1]],
+['發薪日','今天看誰都特別順眼，包括那位說「不急」的。',[1,3,0,0]],
+['主管請假日','辦公室的空氣，突然變甜了。',[1,0,0,3]],
+['連假前一天','大家的人在座位上，心在高速公路上。',[2,-1,0,1]],
+['連假後第一天','光是想起電腦密碼，就花了三分鐘。',[-2,0,2,0]],
+['一路綠燈日','紅燈一個都沒有，電梯剛好在一樓，好得有點可怕。',[2,0,0,0]],
+['部門聚餐日','晚上七點，合菜，每個人先交 600 元。',[0,-1,3,0]],
+['年終考核週','每個人今天打字，都特別大聲。',[-1,3,0,-1]]
+];
+const E=[
+{n:'準時下班仙人',d:'六點零一分，你的椅子還在轉，人已經在捷運上。工作是工作，你是你，誰也別想把「不急」塞進你的晚上。',k:'今日建議：繼續保持，並把心法傳授給同事。'},
+{n:'為五斗米蹲得很低',d:'你不是愛加班，你是愛薪水。每次想翻桌，就打開網銀看一眼，然後把桌子輕輕扶好。',k:'今日建議：賺到的錢，記得也花一點在自己身上。'},
+{n:'全公司的便利貼',d:'訂飲料找你、修印表機找你、失戀也找你。大家沒有你不行，但你有時候可以沒有大家。',k:'今日建議：對著鏡子練習說三次「我現在沒空」。'},
+{n:'帶薪如廁博士',d:'表面上很忙，實際上也很忙，忙著看起來很忙。你把一份工作做成了一門表演藝術。',k:'今日建議：小心，真正的高手是不會被發現的。'},
+{n:'端水大師',d:'理智還在、錢有賺到、人緣不差、魚也摸了。每一項都剛剛好，你就是傳說中的職場平衡木金牌。',k:'今日建議：請開課，我們都想報名。'},
+{n:'靈魂已登出',d:'身體坐在位子上，靈魂已經在墾丁的海邊。有人叫你名字，你回答：「收到，謝謝。」',k:'今日建議：關掉通知，好好睡一覺。明天的事，明天的你會罵。'}
+];
+const EF=[
+{n:'情緒穩定天花板',d:'風再大、群組再吵，妳的內心都像一杯放涼的無糖綠茶。別人的急，不是妳的急。妳的包包，永遠是收好的。',k:'今日建議：把這份平靜裝瓶，團購賣給大家。'},
+{n:'薪水守護神',d:'每一封信都有留底，每一份提案都有日期。妳說話很溫柔，但沒有人能從妳手上拿走一塊錢功勞。',k:'今日建議：年底談加薪，把那個資料夾帶進去。'},
+{n:'辦公室地下總機',d:'誰在鬧彆扭、誰要離職、哪一家蛋捲好吃，妳都知道。公司有組織圖，但真正的組織是妳的聊天室。',k:'今日建議：開始酌收諮詢費，一次一杯奶茶。'},
+{n:'隱形斗篷持有人',d:'妳有出席，也有回應，就是沒有人說得出妳下午去了哪裡。連妳的椅子都願意替妳作證。',k:'今日建議：把外套留在椅背上，這招永遠有效。'},
+{n:'人生平衡大師',d:'錢有賺、朋友有顧、魚有摸，頭髮也沒有亂。大家都在問妳怎麼辦到的，妳說：「就準時吃飯啊。」',k:'今日建議：今晚獎勵自己一鍋，加點不用看價錢。'},
+{n:'微笑當機中',d:'妳的嘴角還在上揚，但系統已經停止回應。有人喊妳名字，妳回：「好的沒問題謝謝您。」對方只是要借釘書機。',k:'今日建議：長按關機鍵八小時，明天再重新啟動。'}
+];
+const ES={m:E,f:EF};
+const end=v=>{const M=Math.max(...v),m=Math.min(...v);return v[0]<=0?5:M-m<=3?4:v.indexOf(M)};
+/*END*/
+const RARE={m:[17,34,20,20,3,5],f:[19,24,31,20,3,3]}; // 隨機作答時，走到每種結局的機率（%）
+// 結局合不合：[最佳拍檔, 原因, 最怕遇到, 原因]，編號跟結局順序一樣
+const PAL=[
+[2,'你準時走，他幫你跟大家說再見',1,'他還沒走，你不好意思站起來'],
+[3,'你負責做，他負責讓你們看起來很忙',0,'他六點就走，你的加班沒有觀眾'],
+[5,'他當機的時候，只有你會幫他重開',3,'你去找他的時候，他永遠不在座位'],
+[4,'他什麼都會一點，剛好幫你掩護',2,'他太熱心，會到廁所門口關心你'],
+[0,'你們一起準時下班，世界和平',5,'你好不容易平衡，他已經傾斜'],
+[1,'他會留到最後，你可以安心放空',4,'看他事事順利，你當得更徹底']];
+const app=document.getElementById('app'),K='office-endings';
+let got=[];try{got=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const both=i=>ES.m[i].n+'／'+ES.f[i].n;
+const LINK=/github\.io$/.test(location.hostname)?'\n'+location.origin+location.pathname:''; // 放上 GitHub 後，分享文字自動帶網址
+const HINT=['守住理智，別讓它掉下去','把荷包顧到最飽','當全公司人緣最好的人','摸魚摸到最高境界','四項數值都很平均，超難','讓理智掉到零……你還好嗎？'];
+const id=()=>g.e+(g.x=='f'?6:0); // 圖鑑編號：男生 0-5，女生 6-11
+let g={p:'home',i:0,v:[5,5,5,5],c:-1,e:0,x:'m'};
+// 抽題：每個時段 3 選 1，先抽沒看過的，都看過了就抽最久沒看到的
+const keyOf=(x,k,i)=>k==2?'c'+i:x+k+i;
+function deal(x){let seen=[];try{seen=JSON.parse(localStorage.getItem('office-seen'))||[]}catch(e){}
+ const qs=Q.map((_,i)=>{const ks=[0,1,2],fresh=ks.filter(k=>!seen.includes(keyOf(x,k,i)));
+  const k=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:ks.sort((a,b)=>seen.indexOf(keyOf(x,a,i))-seen.indexOf(keyOf(x,b,i)))[0];
+  seen=seen.filter(t=>t!=keyOf(x,k,i));seen.push(keyOf(x,k,i));return k});
+ let d=Math.floor(Math.random()*DAY.length);try{const l=localStorage.getItem('office-day');if(l==d)d=(d+1+Math.floor(Math.random()*(DAY.length-1)))%DAY.length;localStorage.setItem('office-day',d);localStorage.setItem('office-seen',JSON.stringify(seen))}catch(e){}
+ return{qs,d}}
+const nowQ=()=>QS[g.x][g.qs?.[g.i]??0][g.i];
+// 主角圖片看這裡：換圖就改檔名
+const ART={m:'office-male.jpg',f:'office-female.jpg'},NAME={m:'男生',f:'女生'};
+const pic=x=>`<img src="${ART[x]}" alt="${NAME[x]}主角">`;
+function scene(){
+ if(g.p=='end'){const u=`office-e${g.x}${g.e}.jpg`;return `<div class="scene" style="--f:blur(18px)"><img src="${u}" alt=""><img class="face" style="object-fit:contain" src="${u}" alt="${ES[g.x][g.e].n}"><span class="tag">下班</span></div>`}
+ const v=g.v[0],m=v<=0?3:v<4?2:v>7?0:1;
+ const e=g.p=='r'?+nowQ().e[g.c]:m==3?2:m==2?1:-1; // -1 用平常的圖
+ const low=m>1&&(e==1||e==2),fx=low?(m==3?'grayscale(1) brightness(.8)':'saturate(.6) brightness(.88)'):'none';
+ const sky=g.p=='end'?'#3a3f9a66':g.i>=8?'#ff6a2a55':g.i>=6?'#ffa53a2e':'transparent'; // 越晚天色越暗
+ const gloom=low?`<svg viewBox="0 0 400 300" aria-hidden="true">${[...Array(26)].map((_,i)=>`<path d="M${8+i*15.5} 0v${30+(i*37)%50}" stroke="#2b2340" stroke-width="${2+i%3}" opacity=".5"/>`).join('')}</svg>`:'';
+ const mood=g.p=='r'?['小確幸','火大','心好累','爽啦'][e]:['神清氣爽','還撐得住','理智告急','靈魂登出'][m];
+ return `<div class="scene" style="--f:${fx}">${e<0?pic(g.x):`<img class="face" src="office-${g.x+e}.jpg" alt="${mood}">`}<i class="sky" style="background:${sky}"></i>${gloom}<span class="tag">${g.p=='end'?'下班':nowQ().t}</span><span class="tag r">${mood}</span></div>`}
+for(const x of 'mf')for(let i=0;i<4;i++)new Image().src='office-'+x+i+'.jpg';
+const pick=()=>`<div class="pick">${['m','f'].map(x=>`<button data-x="${x}" aria-pressed="${g.x==x}">${pic(x)}<span>${NAME[x]}</span></button>`).join('')}</div>`;
+const stats=()=>`<div class="stats">${S.map((n,i)=>`<div>${n} <b>${g.v[i]}</b><i><u style="width:${Math.max(0,Math.min(100,g.v[i]*5))}%"></u></i></div>`).join('')}</div>`;
+function draw(){
+ const q=nowQ();
+ if(g.p=='home')app.innerHTML=`<h1>上班求生記</h1><p>從早上打卡活到下班。每次上班的日子和題目都不一樣，選你真正會做的，看你是哪一種上班族。</p>${pick()}<button class="go" data-a="start">打卡上班</button><p class="mid">約 3 分鐘，共 50 道題目、12 種結局，已收集 ${got.length} 種</p>`;
+ if(g.p=='day'){const d=DAY[g.d];app.innerHTML=`${scene()}<div class="card" style="margin-top:14px"><p>今天是</p><h2 style="font-size:32px">${d[0]}</h2><p>${d[1]}</p><div class="d">${d[2].map((x,i)=>x?`<span class="${x>0?'up':'dn'}">${S[i]} ${x>0?'+':''}${x}</span>`:'').join('')}</div></div><button class="go" data-a="work">認命上班</button>`}
+ if(g.p=='q')app.innerHTML=`${scene()}${stats()}<div class="card"><p>${q.t}　第 ${g.i+1} 題，共 ${Q.length} 題</p><h2>${q.q}</h2>${q.s}</div>${q.o.map((o,i)=>`<button data-c="${i}">${o[0]}</button>`).join('')}`;
+ if(g.p=='r'){const o=q.o[g.c];app.innerHTML=`<div class="${o[1][0]<0?'shake':''}">${scene()}</div>${stats()}<div class="card"><p>你選了：${o[0]}</p><h2>${o[2]}</h2><div class="d">${o[1].map((x,i)=>x?`<span class="${x>0?'up':'dn'}">${S[i]} ${x>0?'+':''}${x}</span>`:'').join('')}</div></div><button class="go" data-a="next">${g.i<Q.length-1?'繼續活下去':'看我的下場'}</button>`}
+ if(g.p=='end'){const e=ES[g.x][g.e],P=PAL[g.e];app.innerHTML=`${scene()}<h1>${e.n}</h1><div class="card"><p>${e.d}</p><b>${e.k}</b></div>${stats()}<div class="card"><h2>你和同事合不合</h2><p><b class="up">最佳拍檔：${both(P[0])}</b><br>${P[1]}</p><p><b class="dn">最怕遇到：${both(P[2])}</b><br>${P[3]}</p>稀有度：隨機亂選 100 次，大約 ${RARE[g.x][g.e]} 次會走到這裡。</div><button class="go" data-a="copy">傳給同事，看你們合不合</button><button class="mid" data-a="start">明天再來上班（題目會換）</button><button class="mid" data-a="home">換主角</button><div class="card"><h2>結局圖鑑 ${got.length}／12</h2><p>每種玩法會走到不同結局，暗暗的是還沒遇到的。猜得出來是什麼嗎？</p>${['m','f'].map((x,k)=>`<p><b>${NAME[x]}版</b></p><ul class="got" style="margin-bottom:12px">${ES[x].map((e,i)=>{const y=got.includes(i+k*6);return `<li class="${y?'y':'n'}"><img src="office-e${x}${i}.jpg" alt="" loading="lazy"><b>${y?e.n:'？？？'}</b><small>${y?TAG[x][i]:HINT[i]}</small></li>`}).join('')}</ul>`).join('')}</div>`}
+}
+// ===== 音樂：[檔名, 一輪幾秒]。換成自己的 MP3 時，秒數填 0 就會整首循環 =====
+const SONG={main:['office-music.mp3',45.71429]};
+const hz=m=>440*2**((m-69)/12);
+function note(c,out,m,t,len,type,vol){
+ const o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=hz(m);
+ a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.012);a.gain.exponentialRampToValueAtTime(.0008,t+len);
+ o.connect(a).connect(out);o.start(t);o.stop(t+len+.03)}
+let AC=null,OUT,MU,src=null,cur='',on=true;const buf={};try{on=localStorage.getItem('game-music')!='off'}catch(e){}
+async function tick(){
+ if(!AC||!on)return;const k=song(),[file,len]=SONG[k];
+ if(k==cur){src?.playbackRate.setTargetAtTime(pace(),AC.currentTime,.4);return}
+ cur=k;try{buf[k]=buf[k]||await fetch(file).then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n)))}catch(e){if(cur==k)cur='';return}
+ if(cur!=k)return;src?.stop();src=AC.createBufferSource();src.buffer=buf[k];src.loop=true;src.playbackRate.value=pace();
+ if(len){src.loopStart=.2;src.loopEnd=.2+len}src.connect(MU);src.start(0,len?.2:0)}
+function wake(){if(!on)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=.55;OUT.connect(AC.destination);MU=AC.createGain();MU.gain.value=.2;MU.connect(AC.destination)}setVol();AC.resume();tick()}catch(e){}}
+function sfx(ms,type='triangle',gap=.09){if(AC&&on&&AC.state=='running')ms.forEach((m,i)=>note(AC,OUT,m,AC.currentTime+.02+i*gap,.35,type,.2))}
+const mb=document.getElementById('music'),vp=document.getElementById('vol'),mute=document.getElementById('mute'),vm=document.getElementById('vm'),vs=document.getElementById('vs');
+let VO={m:35,s:50};try{VO={...VO,...JSON.parse(localStorage.getItem('game-vol'))}}catch(e){}
+const setVol=()=>{if(AC){MU.gain.setTargetAtTime((VO.m/100)**1.5*.5,AC.currentTime,.05);OUT.gain.setTargetAtTime((VO.s/100)**1.5*1.4,AC.currentTime,.05)}};
+vm.value=VO.m;vs.value=VO.s;
+function icon(){mb.setAttribute('aria-label','音量設定');mute.textContent=on?'全部靜音':'打開聲音';mb.innerHTML=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z" fill="currentColor"/>${on?'<path d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/>':'<path d="M16 9.500l5 5m0-5l-5 5"/>'}</svg>`}
+mb.onclick=()=>{vp.hidden=!vp.hidden;mb.setAttribute('aria-expanded',!vp.hidden)};
+for(const [el,k] of [[vm,'m'],[vs,'s']]){el.oninput=()=>{VO[k]=+el.value;if(!on){on=true;icon()}wake();setVol();try{localStorage.setItem('game-vol',JSON.stringify(VO));localStorage.setItem('game-music','on')}catch(e){}};}
+vs.onchange=()=>sfx([72,76]);
+mute.onclick=()=>{on=!on;try{localStorage.setItem('game-music',on?'on':'off')}catch(e){}on?wake():AC?.suspend();icon()};icon();
+document.addEventListener('pointerdown',e=>{if(!vp.hidden&&!vp.contains(e.target)&&!mb.contains(e.target))vp.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend();else if(AC)wake()});
+const song=()=>'main',pace=()=>g.p!='home'&&g.v[0]<4?.8:1; // 理智太低，音樂會變慢
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;wake();const a=b.dataset.a;
+ if(a=='copy'){const P=PAL[g.e],t=`【上班求生記】\n我今天遇到「${DAY[g.d??5][0]}」，結局是「${ES[g.x][g.e].n}」（隨機作答約 ${RARE[g.x][g.e]}% 會走到）\n最佳拍檔：${both(P[0])}\n最怕遇到：${both(P[2])}\n你是哪一種？玩完告訴我，看我們合不合！`+LINK;
+  navigator.clipboard.writeText(t).then(()=>b.textContent='複製好了',()=>b.textContent='無法複製，請直接截圖');return}
+ if(a=='start'){const t=deal(g.x);g={p:'day',i:0,v:[5,5,5,5].map((n,i)=>n+DAY[t.d][2][i]),c:-1,e:0,x:g.x,...t}}
+ else if(a=='work')g.p='q';
+ else if(a=='home')g.p='home';
+ else if(b.dataset.x){g.x=b.dataset.x;draw();return}
+ else if(b.dataset.c){g.c=+b.dataset.c;g.v=g.v.map((x,i)=>Math.max(0,x+nowQ().o[g.c][1][i]));g.p='r'}
+ else if(a=='next'){if(++g.i<Q.length)g.p='q';else{g.i=Q.length-1;g.p='end';g.e=end(g.v);if(!got.includes(id())){got.push(id());try{localStorage.setItem(K,JSON.stringify(got))}catch(e){}}}}
+ if(g.p=='r')sfx([[72,76,79],[50,49,50],[67,63,60],[72,79,84]][+nowQ().e[g.c]],g.p=='r'&&nowQ().e[g.c]=='1'?'square':'triangle');
+ else if(g.p=='end')sfx([60,64,67,72,76,79],'triangle',.12);else sfx([72]);
+ draw();tick();scrollTo(0,0)});
+const hot=window.claude?.hot,boot=d=>{if(d?.g)g={...g,...d.g};draw()};
+hot?.snapshot?.(()=>({g}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
